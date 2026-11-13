@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- BindingContext is the Character coming from the CarouselView item template. -->
+<ContentView
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:helpers="clr-namespace:MKDemoApp.Helpers"
+    xmlns:models="clr-namespace:MKDemoApp.Models"
+    x:Class="MKDemoApp.Views.CharactersCarouselCell"
+    x:DataType="models:Character">
+
+    <ContentView.Resources>
+
+        <!-- Frame (obsolete in MAUI) -> Border -->
+        <Style x:Key="CardOuterBorderStyle" TargetType="Border">
+
+            <Setter Property="BackgroundColor" Value="{StaticResource BrilliantSilverColor}" />
+            <Setter Property="StrokeThickness" Value="0" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 50" />
+            <Setter Property="Padding" Value="2" />
+        </Style>
+
+        <Style x:Key="CardInnerBorderStyle" TargetType="Border">
+
+            <Setter Property="BackgroundColor" Value="Transparent" />
+            <Setter Property="StrokeThickness" Value="0" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 48" />
+            <Setter Property="Padding" Value="0" />
+        </Style>
+
+        <Style x:Key="CardContentBorderStyle" TargetType="Border">
+
+            <Setter Property="BackgroundColor" Value="Transparent" />
+            <Setter Property="Stroke" Value="DarkSlateGray" />
+            <Setter Property="StrokeThickness" Value="1" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 45" />
+            <Setter Property="Padding" Value="2" />
+            <Setter Property="Margin" Value="5" />
+        </Style>
+
+        <Style x:Key="CardBackgroundImageStyle" TargetType="Image">
+
+            <Setter Property="Aspect" Value="Fill" />
+            <Setter Property="Source" Value="{x:Static helpers:Constants+Images.BackboardBackground}" />
+        </Style>
+    </ContentView.Resources>
+
+    <Grid>
+        <Grid.GestureRecognizers>
+
+            <TapGestureRecognizer Tapped="OnTapped" />
+        </Grid.GestureRecognizers>
+
+        <!--#region Front-->
+
+        <Border
+            x:Name="FrontOfCard"
+            x:FieldModifier="private"
+            Style="{StaticResource CardOuterBorderStyle}">
+
+            <Border Style="{StaticResource CardInnerBorderStyle}">
+
+                <Grid>
+
+                    <Image Style="{StaticResource CardBackgroundImageStyle}" />
+
+                    <Border Style="{StaticResource CardContentBorderStyle}">
+
+                        <Grid RowDefinitions="*,2*">
+
+                            <BoxView
+                                Color="Black"
+                                HeightRequest="60"
+                                VerticalOptions="Center"
+                                Grid.Row="0" />
+
+                            <Label
+                                Style="{StaticResource WhiteTitleLabelStyle}"
+                                Text="{Binding Name}"
+                                FontSize="40"
+                                MaxLines="1"
+                                LineBreakMode="NoWrap"
+                                TranslationX="{Binding ParallaxTranslation,
+                                                       Converter={StaticResource DivisionByNumberConverter},
+                                                       ConverterParameter=3}"
+                                Padding="10"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"
+                                Grid.Row="0" />
+
+                            <Image
+                                Source="{Binding Image}"
+                                Aspect="AspectFit"
+                                TranslationX="{Binding ParallaxTranslation}"
+                                HorizontalOptions="Center"
+                                VerticalOptions="End"
+                                Grid.Row="1" />
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+        </Border>
+
+        <!--#endregion Front-->
+
+        <!--#region Back-->
+
+        <Border
+            x:Name="BackOfCard"
+            x:FieldModifier="private"
+            Style="{StaticResource CardOuterBorderStyle}"
+            RotationY="-270">
+
+            <Border Style="{StaticResource CardInnerBorderStyle}">
+
+                <Grid>
+
+                    <Image
+                        Style="{StaticResource CardBackgroundImageStyle}"
+                        RotationX="180" />
+
+                    <Border Style="{StaticResource CardContentBorderStyle}">
+
+                        <Label
+                            Style="{StaticResource WhiteRegularLabelStyle}"
+                            Text="{Binding Info}"
+                            FontSize="20"
+                            Padding="10,25" />
+                    </Border>
+                </Grid>
+            </Border>
+        </Border>
+
+        <!--#endregion Back-->
+    </Grid>
+</ContentView>

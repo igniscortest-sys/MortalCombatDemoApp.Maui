@@ -1,0 +1,1 @@
+-v --force --timestamp=none --sign - /Users/mikalay/Downloads/MKDemoApp-main/MKDemoApp.Maui/bin/Debug/net10.0-ios/iossimulator-arm64/MKDemoApp.Maui.app/libSystem.Net.Security.Native.dylib

@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!--
+      Baseline: .NET 10 + iOS workload 26.5 (Xcode 26.x, iOS SDK 26.5).
+      The iOS platform version is taken from the installed iOS workload,
+      so net10.0-ios currently resolves to net10.0-ios26.5.
+    -->
+    <TargetFrameworks>net10.0-ios;net10.0-android</TargetFrameworks>
+
+    <OutputType>Exe</OutputType>
+    <RootNamespace>MKDemoApp</RootNamespace>
+    <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <!-- Compiled bindings everywhere, including {Binding Source=...} -->
+    <MauiEnableXamlCBindingWithSourceCompilation>true</MauiEnableXamlCBindingWithSourceCompilation>
+
+    <ApplicationTitle>MKDemoApp</ApplicationTitle>
+    <ApplicationId>com.igniscor.mkdemoapp</ApplicationId>
+    <ApplicationDisplayVersion>2.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">23.0</SupportedOSPlatformVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- App icon & splash -->
+    <MauiIcon Include="Resources\AppIcon\appicon.png" Color="#1C1414" />
+    <MauiSplashScreen Include="Resources\Splash\splash.png" Color="#1C1414" BaseSize="200,200" />
+
+    <!-- Images (replace FFImageLoading embedded resources) -->
+    <MauiImage Include="Resources\Images\*" />
+    <!-- 3648x5472 source: downscale so the card background does not decode at full size -->
+    <MauiImage Update="Resources\Images\backboard_background.jpg" BaseSize="608,912" />
+
+    <!-- Fonts (replace [assembly: ExportFont]) -->
+    <MauiFont Include="Resources\Fonts\*" />
+
+    <!-- Raw assets (background music, was an EmbeddedResource) -->
+    <MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.110" />
+    <PackageReference Include="CommunityToolkit.Maui" Version="15.0.1" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+
+</Project>

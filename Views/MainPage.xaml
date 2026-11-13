@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<abstractions:BaseContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:abstractions="clr-namespace:MKDemoApp.Abstractions"
+    xmlns:helpers="clr-namespace:MKDemoApp.Helpers"
+    xmlns:viewModels="clr-namespace:MKDemoApp.ViewModels"
+    x:Class="MKDemoApp.Views.MainPage"
+    x:DataType="viewModels:MainViewModel">
+
+    <Grid>
+
+        <Label
+            Style="{StaticResource WhiteTitleLabelStyle}"
+            Text="{x:Static helpers:Constants+Texts.TestYourMight}"
+            FontSize="30"
+            HorizontalOptions="Center"
+            VerticalOptions="Start"
+            Margin="0,70,0,0" />
+
+        <!-- XCT TouchEffect -> CommunityToolkit.Maui TouchBehavior.
+             The touch scale lives on the wrapper so it does not fight the pulse animation on the image.
+             Behaviors do not inherit BindingContext in MAUI, so it is passed explicitly. -->
+        <Grid
+            x:Name="StartButtonContainer"
+            Margin="70">
+            <Grid.Behaviors>
+
+                <toolkit:TouchBehavior
+                    BindingContext="{Binding Source={x:Reference StartButtonContainer}, Path=BindingContext, x:DataType=Grid}"
+                    Command="{Binding GoToCarouselCommand}"
+                    PressedOpacity="0.9"
+                    PressedScale="0.95" />
+            </Grid.Behaviors>
+
+            <Image
+                x:Name="StartButton"
+                x:FieldModifier="private"
+                Source="{x:Static helpers:Constants+Images.Logo}"
+                Aspect="AspectFit" />
+        </Grid>
+
+        <Label
+            Style="{StaticResource SilverRegularLabelStyle}"
+            FontSize="20"
+            HorizontalTextAlignment="Center"
+            VerticalOptions="End"
+            Margin="0,0,0,30">
+            <Label.FormattedText>
+
+                <FormattedString>
+
+                    <Span Text="{x:Static helpers:Constants+Texts.ThereAreFates}" TextTransform="Uppercase" />
+                    <Span Text="&#10;" />
+                    <Span Text="{x:Static helpers:Constants+Texts.WorseThan}" TextTransform="Uppercase" />
+                    <Span
+                        Text="{x:Static helpers:Constants+Texts.Death}"
+                        TextTransform="Uppercase"
+                        TextColor="White" />
+                </FormattedString>
+            </Label.FormattedText>
+        </Label>
+    </Grid>
+</abstractions:BaseContentPage>
