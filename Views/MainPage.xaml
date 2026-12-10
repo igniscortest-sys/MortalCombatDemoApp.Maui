@@ -23,9 +23,11 @@
         <!-- XCT TouchEffect -> CommunityToolkit.Maui TouchBehavior.
              The touch scale lives on the wrapper so it does not fight the pulse animation on the image.
              Behaviors do not inherit BindingContext in MAUI, so it is passed explicitly. -->
+        <!-- Top/bottom margins keep the logo between the title and the bottom caption in landscape
+             (open iPhone Duo), where the height, not the width, limits the logo. -->
         <Grid
             x:Name="StartButtonContainer"
-            Margin="70">
+            Margin="70,120,70,110">
             <Grid.Behaviors>
 
                 <toolkit:TouchBehavior

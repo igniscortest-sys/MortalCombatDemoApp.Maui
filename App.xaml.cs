@@ -22,7 +22,14 @@ public partial class App
         var window = new Window(new NavigationPage(_services.GetRequiredService<MainPage>()));
 
         // Replaces Application.OnStart / OnSleep / OnResume from Xamarin.Forms
-        window.Created += async (_, _) => await StartMusicAsync();
+        window.Created += async (_, _) =>
+        {
+#if IOS
+            // Decode the carousel images in the background while the start page is shown.
+            _ = CachedFileImageSourceService.PreloadAsync(Constants.Images.Carousel);
+#endif
+            await StartMusicAsync();
+        };
         window.Resumed += (_, _) =>
         {
             if (_audioPlayerService.IsInitialized)

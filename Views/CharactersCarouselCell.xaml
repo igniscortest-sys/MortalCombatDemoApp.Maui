@@ -68,13 +68,18 @@
 
                         <Grid RowDefinitions="*,2*">
 
+                            <!-- Font size and band height are reduced on short cards, see OnSizeAllocated. -->
                             <BoxView
+                                x:Name="NameBanner"
+                                x:FieldModifier="private"
                                 Color="Black"
                                 HeightRequest="60"
                                 VerticalOptions="Center"
                                 Grid.Row="0" />
 
                             <Label
+                                x:Name="NameLabel"
+                                x:FieldModifier="private"
                                 Style="{StaticResource WhiteTitleLabelStyle}"
                                 Text="{Binding Name}"
                                 FontSize="40"

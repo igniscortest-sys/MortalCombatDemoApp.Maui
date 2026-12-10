@@ -34,30 +34,54 @@
         RowDefinitions="Auto,*"
         RowSpacing="0">
 
-        <!--#region Background-->
-
-        <Image
-            Source="{x:Static helpers:Constants+Images.Logo}"
-            Aspect="AspectFit"
-            Margin="70"
-            Grid.Row="0"
-            Grid.RowSpan="2" />
-
-        <!--#endregion Background-->
-
         <!--#region NavBar-->
 
-        <!-- XF ignored WidthRequest="125" here (HorizontalOptions=Fill); MAUI honors it, so it is removed. -->
+        <!-- XF ignored WidthRequest="125" here (HorizontalOptions=Fill); MAUI honors it, so it is removed.
+             iPhone Duo (folded / open landscape): the status bar moves to a side rail, so there is no top
+             safe-area inset; the extra top padding keeps the bar off the rounded top edge.
+             The same goes for the left edge in open landscape: no safe-area inset there, hence 16pt. -->
         <Grid
             ColumnDefinitions="115,*"
             ColumnSpacing="0"
-            HeightRequest="50"
-            Padding="5"
+            HeightRequest="58"
+            Padding="16,13,16,5"
             Grid.Row="0">
 
+            <!-- Narrow windows (folded Duo ~466pt, regular iPhones): the full-size Back button and title
+                 do not fit side by side, so both are scaled down. Leaving the state restores the XAML values. -->
+            <VisualStateManager.VisualStateGroups>
+                <VisualStateGroup x:Name="NavBarWidthStates">
+
+                    <VisualState x:Name="Compact">
+                        <VisualState.StateTriggers>
+
+                            <AdaptiveTrigger MinWindowWidth="0" />
+                        </VisualState.StateTriggers>
+                        <VisualState.Setters>
+
+                            <Setter TargetName="BackButtonContainer" Property="Grid.Scale" Value="0.75" />
+                            <Setter TargetName="NavBarTitle" Property="Label.FontSize" Value="20" />
+                            <Setter TargetName="NavBarTitle" Property="Label.Margin" Value="87,0" />
+                            <Setter TargetName="NavBarDivider" Property="BoxView.Margin" Value="-23,5,5,5" />
+                        </VisualState.Setters>
+                    </VisualState>
+
+                    <VisualState x:Name="Regular">
+                        <VisualState.StateTriggers>
+
+                            <AdaptiveTrigger MinWindowWidth="560" />
+                        </VisualState.StateTriggers>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+
+            <!-- AnchorX=0: when scaled down, the button shrinks towards the left edge. -->
             <Grid
+                x:Name="BackButtonContainer"
+                x:FieldModifier="private"
                 WidthRequest="115"
                 HeightRequest="40"
+                AnchorX="0"
                 Grid.Column="0">
 
                 <BoxView
@@ -89,17 +113,25 @@
                 </Button>
             </Grid>
 
+            <!-- Centered on the whole bar (both columns); the symmetric margin equal to the Back button
+                 width keeps the text from running under the button on narrow screens (folded Duo). -->
             <Label
+                x:Name="NavBarTitle"
+                x:FieldModifier="private"
                 Style="{StaticResource SilverTitleLabelStyle}"
                 Text="{x:Static helpers:Constants+Texts.Characters}"
                 FontSize="25"
+                LineBreakMode="NoWrap"
                 HorizontalTextAlignment="Center"
                 VerticalTextAlignment="Center"
                 InputTransparent="True"
+                Margin="115,0"
                 Grid.Column="0"
                 Grid.ColumnSpan="2" />
 
             <BoxView
+                x:Name="NavBarDivider"
+                x:FieldModifier="private"
                 Color="{StaticResource BrilliantSilverColor}"
                 HeightRequest="2"
                 Margin="5"
@@ -115,6 +147,20 @@
             RowDefinitions="60,*,80"
             RowSpacing="0"
             Grid.Row="1">
+
+            <!--#region Background-->
+
+            <!-- Only the middle row, between the title and the Select button: in landscape (open Duo, folded Duo
+                 on its side) the logo is limited by the height, and spanning the whole page put its light top
+                 edge under the white "Choose your fighter" title. The row is also centered on the card.
+                 In portrait the logo is limited by the width (70pt on each side), as before. -->
+            <Image
+                Source="{x:Static helpers:Constants+Images.Logo}"
+                Aspect="AspectFit"
+                Margin="70,10"
+                Grid.Row="1" />
+
+            <!--#endregion Background-->
 
             <Label
                 Style="{StaticResource WhiteTitleLabelStyle}"
@@ -134,9 +180,17 @@
                 Loop="False"
                 Grid.Row="0"
                 Grid.RowSpan="3">
+                <CarouselView.Resources>
+
+                    <!-- MarginTop == 90 == Label.MarginTop + Label.Height + Distance between Label and CarouselItem -->
+                    <!-- MarginBottom == 110 == Button.MarginBottom + Button.Height + Distance between CarouselItem and Button -->
+                    <!-- CarouselViewResizeBehavior adjusts the side margins in landscape (see CompactCardWidth). -->
+                    <Thickness x:Key="CarouselCardMargin">50,90,50,110</Thickness>
+                </CarouselView.Resources>
                 <CarouselView.Behaviors>
 
                     <behaviors:ParallaxCarouselViewBehavior ParallaxOffset="500" />
+                    <behaviors:CarouselViewResizeBehavior />
                 </CarouselView.Behaviors>
                 <CarouselView.ItemsLayout>
 
@@ -151,9 +205,7 @@
 
                         <Grid>
 
-                            <!-- MarginTop == 90 == Label.MarginTop + Label.Height + Distance between Label and CarouselItem -->
-                            <!-- MarginBottom == 110 == Button.MarginBottom + Button.Height + Distance between CarouselItem and Button -->
-                            <views:CharactersCarouselCell Margin="50,90,50,110" />
+                            <views:CharactersCarouselCell Margin="{DynamicResource CarouselCardMargin}" />
                         </Grid>
                     </DataTemplate>
                 </CarouselView.ItemTemplate>

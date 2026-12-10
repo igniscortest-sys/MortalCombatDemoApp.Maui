@@ -27,6 +27,11 @@
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">23.0</SupportedOSPlatformVersion>
   </PropertyGroup>
 
+  <!-- iPhone Duo diagnostics (touch / hinge / orientation logging): dotnet build -f net10.0-ios -p:DuoDiagnostics=true -->
+  <PropertyGroup Condition="'$(DuoDiagnostics)' == 'true'">
+    <DefineConstants>$(DefineConstants);DUO_DIAGNOSTICS</DefineConstants>
+  </PropertyGroup>
+
   <ItemGroup>
     <!-- App icon & splash -->
     <MauiIcon Include="Resources\AppIcon\appicon.png" Color="#1C1414" />
