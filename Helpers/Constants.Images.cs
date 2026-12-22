@@ -20,5 +20,12 @@ public static partial class Constants
         public const string SubZero = "mk_sub_zero.png";
         public const string Logo = "mk_logo.png";
         public const string Logo2 = "mk_logo_2.png";
+
+        /// <summary>Images of the character carousel (decoded ahead of time on iOS, see CachedFileImageSourceService).</summary>
+        public static readonly string[] Carousel =
+        [
+            BackboardBackground, Scorpion, SubZero, JohnnyCage, ErronBlack, Raiden, QuanChi, LiuKang, KungLao,
+            Kitana, Kenshi, Kano, Ermak
+        ];
     }
 }
